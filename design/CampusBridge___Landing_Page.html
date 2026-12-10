@@ -1,0 +1,534 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusBridge — One conversation. The right support.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7b9fd5b437ba3e00===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#F4F0E8',
+        'forest-green': '#173D35',
+        'sage': '#A8BFA9',
+        'soft-peach': '#E8B99D',
+        'charcoal': '#252B29',
+        'white': '#FFFFFF',
+        'primary-soft': '#284D45',
+        'sage-tint': '#E6EFE7',
+        'peach-tint': '#FAF0EA',
+        'outline': '#C2C8C5',
+        'outline-variant': '#DCE0DD',
+        'light-primary': '#173D35',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#A8BFA9',
+        'light-on-secondary': '#173D35',
+        'light-tertiary': '#E8B99D',
+        'light-on-tertiary': '#252B29',
+        'light-surface': '#F4F0E8',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#FAF8F4',
+        'light-surface-container-high': '#EBE5D9',
+        'light-on-surface': '#252B29',
+        'light-on-surface-muted': '#424846',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-xl': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-xl-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body id="top" class="bg-warm-cream text-charcoal font-body antialiased selection:bg-sage-tint selection:text-forest-green">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- 1. NAVIGATION -->
+    <header class="sticky top-0 z-30 bg-warm-cream border-b border-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="#top" class="inline-flex items-center gap-2.5 text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green rounded-sm">
+          <span class="w-8 h-8 rounded bg-forest-green text-white flex items-center justify-center shrink-0" aria-hidden="true">
+            <i data-lucide="compass" class="w-4 h-4"></i>
+          </span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-charcoal tracking-tight">CampusBridge</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#top" data-design-text-token="label-lg" class="font-label text-label-lg text-charcoal hover:text-forest-green transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green rounded-sm">Home</a>
+          <a href="#our-approach" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-muted hover:text-forest-green transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green rounded-sm">Our Approach</a>
+          <a href="#support-categories" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-muted hover:text-forest-green transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green rounded-sm">Support</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <a href="../find-support-placeholder/FindSupportPlaceholder.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-forest-green text-white font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2 focus-visible:ring-offset-warm-cream">
+            <span data-design-text-token="label-lg">Find Support</span>
+          </a>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant bg-white text-charcoal transition-colors duration-state-change ease-state-change hover:bg-sage-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green">
+            <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav-drawer" class="hidden md:hidden border-t border-outline-variant bg-light-surface-container-low">
+        <nav aria-label="Mobile navigation" class="max-w-[1200px] mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
+          <a href="#top" data-design-text-token="label-lg" class="font-label text-label-lg text-charcoal py-1">Home</a>
+          <a href="#our-approach" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-muted py-1">Our Approach</a>
+          <a href="#support-categories" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-muted py-1">Support</a>
+          <a href="../find-support-placeholder/FindSupportPlaceholder.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-forest-green text-white font-label text-label-lg text-center">
+            <span data-design-text-token="label-lg">Find Support</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. HERO — THE STUDENT'S PROBLEM -->
+      <section aria-labelledby="hero-heading" class="py-section-sm md:py-section-lg border-b border-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-forest-green tracking-wide uppercase">
+              One conversation. The right support.
+            </span>
+
+            <h1 id="hero-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-charcoal text-balance">
+              Sometimes, life at university gets complicated.
+            </h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-muted max-w-prose text-pretty">
+              Academic pressure. Financial worries. Personal challenges. Knowing where to turn shouldn&#39;t be another problem.
+            </p>
+
+            <div class="pt-gutter-sm flex flex-col gap-gutter-md">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-forest-green text-balance">
+                You don&#39;t have to figure it out alone.
+              </h2>
+
+              <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-md">
+                <!-- COMPONENT: button-with-icon -->
+                <a href="../find-support-placeholder/FindSupportPlaceholder.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-4 rounded bg-forest-green text-white font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2 focus-visible:ring-offset-warm-cream">
+                  <span data-design-text-token="label-lg">Find My Support</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+                </a>
+
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted flex items-center gap-2">
+                  <i data-lucide="lock" class="w-4 h-4 text-forest-green shrink-0" aria-hidden="true"></i>
+                  <span>No registration required to explore support.</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="relative">
+              <div class="hidden sm:block absolute -top-4 -right-4 w-full h-full rounded-md bg-sage-tint border border-outline-variant" aria-hidden="true"></div>
+              <figure class="relative bg-white p-2 rounded-md border border-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_KAEbIfixT-ii2olNPPDaAdqDy29U4F3vyTJ0_aqbnJ9Fl7bgZ6oBCJvckMThrtSTfB33X9noZhhjkqVELgWpEYH8FirmWRePgszq78Xcv6KWenzlQHEs3uEguql42uOAmxqlwstSRB9Sk7ncs9IIXqqL45zSsh8DQKHbATSfZWoIiehwEYnKK_z8PZVEteuLL5JrdPjTMbTlWv-VG-xcfC-HI5dpErBlJu4OttO35NhQV8OupShdawpQVA" alt="A university student sitting thoughtfully at a sunlit wooden library table with a notebook and ceramic mug" class="w-full aspect-[4/3] object-cover rounded" data-stitch-original-src="d9167ad80c237bb8===../../images/hero_campus_moment.jpg">
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. THE STORY — WE LISTEN -->
+      <section id="our-approach" aria-labelledby="story-heading" class="py-section-sm md:py-section-lg bg-white border-b border-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 items-center">
+          <div class="lg:col-span-5 order-2 lg:order-1">
+            <div class="relative">
+              <div class="hidden sm:block absolute -bottom-4 -left-4 w-full h-full rounded-md bg-peach-tint border border-outline-variant" aria-hidden="true"></div>
+              <figure class="relative bg-warm-cream p-2 rounded-md border border-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAuA1cTWNOolcj7WqVTSZPVdmbHDz8blrnr4sAP4i_FOjzj5IbxzuaV8dxFWwRSraDboQIoiDmQ7yfCuyvl5mcOVD7cGXNXfYjiNCjbvVvEXvJNFUnUE8c7rpRq7c_BoOBqaDFFhHmeZIoVkj0pE3iwk6yc0EaAsFdOemiCab3z9-7rxgsJA2knSKLZVAG29u-oNtHe1M_uG65BH58toEBc-7c9KtrUUJdicwEMOrFezcs8DIXoWIIuQGaqsa6FkA" alt="Two people having a calm, supportive conversation in a sunlit university common room" class="w-full aspect-[4/3] object-cover rounded" data-stitch-original-src="7fc3d074326337f8===../../images/story_listening_space.jpg">
+              </figure>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 order-1 lg:order-2 flex flex-col gap-gutter-lg">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-forest-green tracking-wide uppercase">
+              We Listen
+            </span>
+
+            <h2 id="story-heading" data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-xl" class="font-headline text-headline-xl-mobile md:text-headline-xl text-charcoal text-balance">
+              Every situation is different.
+            </h2>
+
+            <div class="flex flex-col gap-gutter-md max-w-prose">
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-muted text-pretty">
+                University support systems often expect you to already know which department handles your concern—whether that&#39;s an academic advisor, financial aid office, or student wellbeing team. When everything feels overwhelming at once, translating your life into administrative categories only adds stress.
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                CampusBridge lets you describe what is happening in your own words. There are no rigid forms to guess your way through and no judgment—just a calm, private space to explore the university services built to help.
+              </p>
+            </div>
+
+            <blockquote class="border-l-2 border-soft-peach pl-gutter-lg py-1">
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-charcoal italic">
+                &#34;One conversation. The right support.&#34;
+              </p>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. HOW IT WORKS — THREE STEPS -->
+      <section aria-labelledby="how-it-works-heading" class="py-section-sm md:py-section-lg bg-warm-cream border-b border-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-forest-green tracking-wide uppercase">
+              How It Works
+            </span>
+            <h2 id="how-it-works-heading" data-design-text-token="headline-xl" class="font-headline text-headline-xl-mobile md:text-headline-xl text-charcoal text-balance">
+              A calmer path from uncertainty to action.
+            </h2>
+          </div>
+
+          <!-- Connected Editorial Pathway -->
+          <div class="relative pt-gutter-md">
+            <!-- Desktop connecting line -->
+            <div class="hidden lg:block absolute top-11 left-[calc(16.666%-16px)] right-[calc(16.666%-16px)] h-px bg-sage" aria-hidden="true"></div>
+
+            <ol class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-xl relative">
+              <!-- Step 1 -->
+              <li class="flex flex-col gap-gutter-md relative">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="relative z-10 w-14 h-14 rounded-full bg-white border border-sage text-forest-green font-headline text-headline-md flex items-center justify-center shrink-0">
+                    01
+                  </span>
+                  <div class="lg:hidden flex-1 h-px bg-sage" aria-hidden="true"></div>
+                </div>
+                <div class="bg-white border border-outline-variant rounded-md p-gutter-xl flex-1 flex flex-col gap-gutter-sm">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal">
+                    Tell us what&#39;s happening.
+                  </h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                    Share what you are facing in plain language—whether it is a missed deadline, rent anxiety, or feeling burnt out.
+                  </p>
+                </div>
+              </li>
+
+              <!-- Step 2 -->
+              <li class="flex flex-col gap-gutter-md relative">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="relative z-10 w-14 h-14 rounded-full bg-sage-tint border border-sage text-forest-green font-headline text-headline-md flex items-center justify-center shrink-0">
+                    02
+                  </span>
+                  <div class="lg:hidden flex-1 h-px bg-sage" aria-hidden="true"></div>
+                </div>
+                <div class="bg-white border border-outline-variant rounded-md p-gutter-xl flex-1 flex flex-col gap-gutter-sm">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal">
+                    Discover the right support.
+                  </h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                    See which university departments, advisors, and practical resources match your situation—clearly explained without jargon.
+                  </p>
+                </div>
+              </li>
+
+              <!-- Step 3 -->
+              <li class="flex flex-col gap-gutter-md relative">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="relative z-10 w-14 h-14 rounded-full bg-peach-tint border border-soft-peach text-charcoal font-headline text-headline-md flex items-center justify-center shrink-0">
+                    03
+                  </span>
+                  <div class="lg:hidden flex-1 h-px bg-sage" aria-hidden="true"></div>
+                </div>
+                <div class="bg-white border border-outline-variant rounded-md p-gutter-xl flex-1 flex flex-col gap-gutter-sm">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal">
+                    Take your next step.
+                  </h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                    Review your options at your own pace, decide what you want to share, and connect directly with the team that can help.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SUPPORT CATEGORIES -->
+      <section id="support-categories" aria-labelledby="categories-heading" class="py-section-sm md:py-section-lg bg-light-surface-container-low border-b border-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-forest-green tracking-wide uppercase">
+                Support Categories
+              </span>
+              <h2 id="categories-heading" data-design-text-token="headline-xl" class="font-headline text-headline-xl-mobile md:text-headline-xl text-charcoal text-balance">
+                Whatever you&#39;re carrying, there is a team for it.
+              </h2>
+            </div>
+            <p data-design-text-token="body-md" class="lg:col-span-5 font-body text-body-md text-light-on-surface-muted text-pretty">
+              Explore the kinds of university support CampusBridge helps you navigate. Many students face overlapping challenges—and that&#39;s completely normal.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Academic Difficulties -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-white border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-sage">
+              <header class="flex items-center gap-gutter-md">
+                <div class="w-11 h-11 rounded bg-sage-tint text-forest-green flex items-center justify-center shrink-0">
+                  <i data-lucide="book-open" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal">Academic Difficulties</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Extensions, study skills &amp; advising</p>
+                </div>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                Support for falling behind on coursework, mitigating circumstances, exam adjustments, or changing your study plan.
+              </p>
+            </article>
+
+            <!-- Financial Assistance -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-white border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-sage">
+              <header class="flex items-center gap-gutter-md">
+                <div class="w-11 h-11 rounded bg-peach-tint text-charcoal flex items-center justify-center shrink-0">
+                  <i data-lucide="wallet" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal">Financial Assistance</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Hardship funds &amp; money guidance</p>
+                </div>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                Help with unexpected living costs, emergency student bursaries, tuition payment plans, and confidential budgeting advice.
+              </p>
+            </article>
+
+            <!-- Emotional Wellbeing -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-white border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-sage">
+              <header class="flex items-center gap-gutter-md">
+                <div class="w-11 h-11 rounded bg-sage-tint text-forest-green flex items-center justify-center shrink-0">
+                  <i data-lucide="heart-handshake" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal">Emotional Wellbeing</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Counselling &amp; mental health</p>
+                </div>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                Access to university counselling services, mental health practitioners, and calm, confidential spaces to talk things through.
+              </p>
+            </article>
+
+            <!-- Accommodation -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-white border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-sage">
+              <header class="flex items-center gap-gutter-md">
+                <div class="w-11 h-11 rounded bg-sage-tint text-forest-green flex items-center justify-center shrink-0">
+                  <i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal">Accommodation</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Residence &amp; housing advice</p>
+                </div>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                Guidance for campus hall concerns, roommate conflicts, private tenancy questions, or urgent housing transitions.
+              </p>
+            </article>
+
+            <!-- Personal Support -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-white border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-sage">
+              <header class="flex items-center gap-gutter-md">
+                <div class="w-11 h-11 rounded bg-peach-tint text-charcoal flex items-center justify-center shrink-0">
+                  <i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal">Personal Support</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Life events &amp; campus welfare</p>
+                </div>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                Compassionate support for bereavement, caring responsibilities, international student transitions, or personal safety.
+              </p>
+            </article>
+
+            <!-- Not Sure Where You Fit? -->
+            <article class="h-full bg-sage-tint border border-sage rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-forest-green">Not sure which applies?</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-charcoal text-pretty">
+                  You don&#39;t need to pick a category before you start. Describe what&#39;s going on, and we&#39;ll help map the right options.
+                </p>
+              </div>
+              <div>
+                <a href="../find-support-placeholder/FindSupportPlaceholder.html" class="inline-flex items-center gap-2 font-label text-label-lg text-forest-green hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green rounded-sm">
+                  <span data-design-text-token="label-lg">Explore your options</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. PRIVACY AND TRUST -->
+      <section aria-labelledby="privacy-heading" class="py-section-sm md:py-section-lg bg-forest-green text-white">
+        <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-soft-peach tracking-wide uppercase">
+              Privacy &amp; Consent
+            </span>
+            <h2 id="privacy-heading" data-design-text-token="headline-xl" class="font-headline text-headline-xl-mobile md:text-headline-xl text-white text-balance">
+              Nothing is shared without your say-so.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-sage-tint text-pretty">
+              Asking for help requires trust. CampusBridge is designed so you remain in full control of your story from start to finish.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+            <div class="bg-primary-soft border border-sage rounded-md p-gutter-xl flex flex-col gap-gutter-sm">
+              <i data-lucide="eye" class="w-5 h-5 text-soft-peach" aria-hidden="true"></i>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-white">Review every selection</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-sage-tint text-pretty">
+                Before anything leaves your screen, you see the exact support departments suggested and review every detail.
+              </p>
+            </div>
+
+            <div class="bg-primary-soft border border-sage rounded-md p-gutter-xl flex flex-col gap-gutter-sm">
+              <i data-lucide="shield-check" class="w-5 h-5 text-soft-peach" aria-hidden="true"></i>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-white">You decide what to share</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-sage-tint text-balance">
+                Choose what information to include—or simply read department guidance privately without sending a referral.
+              </p>
+            </div>
+
+            <div class="bg-primary-soft border border-sage rounded-md p-gutter-xl flex flex-col gap-gutter-sm sm:col-span-2">
+              <i data-lucide="user-check" class="w-5 h-5 text-soft-peach" aria-hidden="true"></i>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-white">No automatic or hidden referrals</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-sage-tint text-pretty">
+                Your situation is never forwarded to tutors, faculties, or external teams behind the scenes. Every connection happens only with your explicit consent.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. FINAL CTA -->
+      <section aria-labelledby="final-cta-heading" class="py-section-md md:py-section-lg bg-warm-cream">
+        <div class="max-w-[800px] mx-auto px-page-margin text-center flex flex-col items-center gap-gutter-lg">
+          <h2 id="final-cta-heading" data-design-text-token="headline-xl" class="font-headline text-headline-xl-mobile md:text-headline-xl text-charcoal text-balance">
+            A clearer next step starts with a conversation.
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-muted max-w-prose text-pretty">
+            Take a quiet moment to explore what your university can offer—no registration required.
+          </p>
+          <a href="../find-support-placeholder/FindSupportPlaceholder.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-4 rounded bg-forest-green text-white font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green focus-visible:ring-offset-2 focus-visible:ring-offset-warm-cream">
+            <span data-design-text-token="label-lg">Find My Support</span>
+            <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 8. FOOTER -->
+    <footer class="bg-light-surface-container-low border-t border-outline-variant py-gutter-xl">
+      <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded bg-forest-green text-white flex items-center justify-center shrink-0" aria-hidden="true">
+              <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+            </span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-charcoal">CampusBridge</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">
+            One conversation. The right support.
+          </p>
+        </div>
+
+        <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="#top" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted hover:text-forest-green transition-colors duration-state-change">Home</a>
+          <a href="#our-approach" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted hover:text-forest-green transition-colors duration-state-change">Our Approach</a>
+          <a href="#support-categories" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted hover:text-forest-green transition-colors duration-state-change">Support</a>
+          <a href="../find-support-placeholder/FindSupportPlaceholder.html" data-design-text-token="label-md" class="font-label text-label-md text-forest-green hover:underline">Find Support</a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('mobile-menu-toggle');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (!toggle || !drawer) return;
+
+      toggle.addEventListener('click', function () {
+        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!isOpen));
+        drawer.classList.toggle('hidden');
+      });
+
+      drawer.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          toggle.setAttribute('aria-expanded', 'false');
+          drawer.classList.add('hidden');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

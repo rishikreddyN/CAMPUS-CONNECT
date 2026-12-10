@@ -1,0 +1,6 @@
+{
+  "name": "CampusBridge",
+  "description": "One conversation. The right support. A calm, private guide helping university students find the right academic, financial, wellbeing, accommodation, and personal support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
