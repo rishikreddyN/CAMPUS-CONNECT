@@ -14,7 +14,7 @@ export function createRateLimiter({ windowMs, maxRequests }) {
 
     if (record.count > maxRequests) {
       res.setHeader('Retry-After', Math.ceil((windowMs - (now - record.startedAt)) / 1000));
-      return res.status(429).json({ error: 'Too many tracking attempts. Try again later.' });
+      return res.status(429).json({ error: 'Too many requests. Try again later.' });
     }
     return next();
   };

@@ -5,6 +5,7 @@ import { referralsRouter } from './routes/referrals.js';
 import { trackingRouter } from './routes/tracking.js';
 import { adminRouter } from './routes/admin.js';
 import { catalogRouter } from './routes/catalog.js';
+import { aiRouter } from './routes/ai.js';
 
 export const app = express();
 
@@ -20,6 +21,7 @@ app.use(express.json({ limit: '32kb' }));
 
 app.get('/health', (_req, res) => res.json({ ok: true, service: 'campusbridge-backend' }));
 app.use('/api/catalog', catalogRouter);
+app.use('/api/ai', aiRouter);
 app.use('/api/referrals', referralsRouter);
 app.use(
   '/api/tracking',

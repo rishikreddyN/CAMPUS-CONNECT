@@ -1,6 +1,6 @@
 /** Support categories available in the manual student intake flow. */
 export const supportCategories = [
-  { id: 'financial_difficulties', label: 'Financial Difficulties', description: 'Challenges involving fees, living costs, funding, or financial assistance.', relevantDepartments: ['D02', 'D05'] },
+  { id: 'financial_difficulties', label: 'Financial Difficulties', description: 'Challenges involving fees, living costs, funding, or financial assistance.', relevantDepartments: ['D02'] },
   { id: 'academic_difficulties', label: 'Academic Difficulties', description: 'Concerns about attendance, coursework, assessments, or academic progress.', relevantDepartments: ['D03', 'D04'] },
   { id: 'emotional_wellbeing', label: 'Emotional Wellbeing', description: 'Emotional, mental health, stress, or personal wellbeing concerns.', relevantDepartments: ['D01', 'D11'] },
   { id: 'physical_health', label: 'Physical Health', description: 'Physical health concerns that may need medical or accessibility support.', relevantDepartments: ['D06', 'D09'] },

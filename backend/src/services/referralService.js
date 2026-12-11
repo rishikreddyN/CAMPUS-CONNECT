@@ -5,6 +5,9 @@ import {
 } from 'node:crypto';
 import { promisify } from 'node:util';
 import { supabase } from '../config/supabase.js';
+import { getDepartmentsForCategory } from '../data/departmentMappings.js';
+import { departments } from '../data/departments.js';
+import { supportCategories } from '../data/supportCategories.js';
 
 const scrypt = promisify(scryptCallback);
 const MAX_REFERENCE_ATTEMPTS = 5;
@@ -48,12 +51,22 @@ export function validateReferralInput(body) {
   ) {
     return 'Select between 1 and 20 unique support category IDs.';
   }
+  const approvedCategoryIds = new Set(supportCategories.map((category) => category.id));
+  const invalidCategoryIds = selectedCategoryIds.filter((id) => !approvedCategoryIds.has(id));
+  if (invalidCategoryIds.length > 0) {
+    return `Invalid support category ID(s): ${invalidCategoryIds.join(', ')}`;
+  }
   if (
     !hasUniqueStrings(selectedDepartmentIds) ||
     selectedDepartmentIds.length === 0 ||
     selectedDepartmentIds.length > 20
   ) {
     return 'Select between 1 and 20 unique department IDs.';
+  }
+  const approvedDepartmentIds = new Set(departments.map((department) => department.id));
+  const invalidDepartmentIds = selectedDepartmentIds.filter((id) => !approvedDepartmentIds.has(id));
+  if (invalidDepartmentIds.length > 0) {
+    return `Invalid department ID(s): ${invalidDepartmentIds.join(', ')}`;
   }
   if (
     !Array.isArray(departmentSummaries) ||
@@ -166,6 +179,20 @@ export async function createReferral({
     const invalidIds = selectedDepartmentIds.filter((id) => !departmentIds.has(id));
     throw databaseValidationError(
       `Invalid department ID(s): ${invalidIds.join(', ')}`,
+    );
+  }
+
+  const approvedDepartmentIds = new Set(
+    selectedCategoryIds.flatMap((categoryId) =>
+      getDepartmentsForCategory(categoryId).map((department) => department.id),
+    ),
+  );
+  const unauthorizedDepartments = selectedDepartmentIds.filter(
+    (departmentId) => !approvedDepartmentIds.has(departmentId),
+  );
+  if (unauthorizedDepartments.length > 0) {
+    throw databaseValidationError(
+      `Selected department(s) are not mapped to the selected support categories: ${unauthorizedDepartments.join(', ')}`,
     );
   }
 
