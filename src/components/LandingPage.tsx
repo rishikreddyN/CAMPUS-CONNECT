@@ -13,32 +13,37 @@ import {
 import {
   HERO_IMAGE_URL,
   STORY_IMAGE_URL,
-  SUPPORT_CATEGORIES,
-  type SupportCategory,
-  type SupportCategoryId,
 } from '../data/supportData';
+import type { CampusCatalog } from '../utils/catalog';
 import { ResilientImage } from './ResilientImage';
 
 interface LandingPageProps {
-  onStartSupport: (categoryId?: SupportCategoryId) => void;
+  catalog: CampusCatalog | null;
+  onStartSupport: (categoryId?: string) => void;
 }
 
-function CategoryIcon({ icon }: { icon: SupportCategory['icon'] }) {
-  switch (icon) {
-    case 'book-open':
+function CategoryIcon({ categoryId }: { categoryId: string }) {
+  switch (categoryId) {
+    case 'academic_difficulties':
       return <BookOpen className="w-5 h-5" aria-hidden="true" />;
-    case 'wallet':
+    case 'financial_difficulties':
       return <Wallet className="w-5 h-5" aria-hidden="true" />;
-    case 'heart-handshake':
+    case 'emotional_wellbeing':
+    case 'physical_health':
       return <HeartHandshake className="w-5 h-5" aria-hidden="true" />;
-    case 'home':
+    case 'accommodation_issues':
       return <Home className="w-5 h-5" aria-hidden="true" />;
-    case 'users':
+    case 'social_isolation':
+      return <Users className="w-5 h-5" aria-hidden="true" />;
+    case 'accessibility_needs':
+    case 'harassment_or_ragging':
+      return <ShieldCheck className="w-5 h-5" aria-hidden="true" />;
+    default:
       return <Users className="w-5 h-5" aria-hidden="true" />;
   }
 }
 
-export function LandingPage({ onStartSupport }: LandingPageProps) {
+export function LandingPage({ catalog, onStartSupport }: LandingPageProps) {
   return (
     <main className="flex-1">
       {/* 2. HERO — THE STUDENT'S PROBLEM */}
@@ -276,7 +281,7 @@ export function LandingPage({ onStartSupport }: LandingPageProps) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-            {SUPPORT_CATEGORIES.map((category) => (
+            {(catalog?.supportCategories ?? []).map((category, index) => (
               <button
                 key={category.id}
                 type="button"
@@ -286,19 +291,19 @@ export function LandingPage({ onStartSupport }: LandingPageProps) {
                 <div className="flex items-center gap-4">
                   <div
                     className={`w-11 h-11 rounded flex items-center justify-center shrink-0 ${
-                      category.tint === 'sage'
+                      index % 2 === 0
                         ? 'bg-sage-tint text-forest-green'
                         : 'bg-peach-tint text-charcoal'
                     }`}
                   >
-                    <CategoryIcon icon={category.icon} />
+                    <CategoryIcon categoryId={category.id} />
                   </div>
                   <div>
                     <h3 className="font-title text-[20px] leading-7 font-semibold tracking-[-0.1px] text-charcoal group-hover:text-forest-green transition-colors">
-                      {category.title}
+                      {category.label}
                     </h3>
                     <p className="font-body text-sm leading-[22px] text-light-on-surface-muted">
-                      {category.subtitle}
+                      University support and guidance
                     </p>
                   </div>
                 </div>
@@ -306,7 +311,7 @@ export function LandingPage({ onStartSupport }: LandingPageProps) {
                   {category.description}
                 </p>
                 <span className="inline-flex items-center gap-1.5 font-label text-sm font-semibold text-forest-green group-hover:underline">
-                  <span>Explore {category.title.toLowerCase()}</span>
+                  <span>Explore {category.label.toLowerCase()}</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
               </button>

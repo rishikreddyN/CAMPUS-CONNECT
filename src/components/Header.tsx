@@ -1,7 +1,14 @@
 import { useState } from 'react';
 import { Compass, Menu, X } from 'lucide-react';
 
-export type AppView = 'landing' | 'find-support';
+export type AppView =
+  | 'landing'
+  | 'find-support'
+  | 'triage'
+  | 'recommendations'
+  | 'referral-review'
+  | 'confirmation'
+  | 'tracking';
 
 interface HeaderProps {
   currentView: AppView;
