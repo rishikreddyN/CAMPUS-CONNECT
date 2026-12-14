@@ -10,19 +10,10 @@ interface ResilientImageProps {
 export function ResilientImage({ src, alt, variant }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
 
-  const backdropClass =
-    variant === 'hero'
-      ? 'hidden sm:block absolute -top-4 -right-4 w-full h-full rounded-md bg-sage-tint border border-outline-variant'
-      : 'hidden sm:block absolute -bottom-4 -left-4 w-full h-full rounded-md bg-peach-tint border border-outline-variant';
-
-  const frameClass =
-    variant === 'hero'
-      ? 'relative bg-white p-2 rounded-md border border-outline-variant'
-      : 'relative bg-warm-cream p-2 rounded-md border border-outline-variant';
+  const frameClass = 'relative overflow-hidden rounded-md';
 
   return (
     <div className="relative">
-      <div className={backdropClass} aria-hidden="true" />
       <figure className={frameClass}>
         {!hasError ? (
           <img

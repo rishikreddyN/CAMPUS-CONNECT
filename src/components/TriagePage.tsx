@@ -1,6 +1,7 @@
-import { ArrowLeft, ArrowRight, Lock } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Lock, Sparkles } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import type { CampusCatalog } from '../utils/catalog';
+import { analyzeStudentMessage, type AiAnalysisData } from '../utils/aiTriage';
 import { SelectionSummary } from './SelectionSummary';
 import {
   SupportCategoryCard,
@@ -34,6 +35,11 @@ export function TriagePage({
         : []
       : initialCategoryIds.filter((id) => categories.some((category) => category.id === id)),
   );
+  const [message, setMessage] = useState('');
+  const [analysis, setAnalysis] = useState<AiAnalysisData | null>(null);
+  const [analyzing, setAnalyzing] = useState(false);
+  const [analysisError, setAnalysisError] = useState('');
+  const [followUpRounds, setFollowUpRounds] = useState(0);
 
   const selectedCategories = useMemo(
     () =>
@@ -54,6 +60,24 @@ export function TriagePage({
   const handleContinue = () => {
     if (selectedCategoryIds.length > 0) {
       onContinue(selectedCategoryIds);
+    }
+  };
+
+  const handleAnalyze = async () => {
+    if (!message.trim() || analyzing || followUpRounds >= 2 && analysis?.requiresFollowUp) return;
+    setAnalyzing(true);
+    setAnalysisError('');
+    try {
+      const result = await analyzeStudentMessage(message.trim());
+      setAnalysis(result);
+      setFollowUpRounds((rounds) => rounds + (result.requiresFollowUp ? 1 : 0));
+      if (result.identifiedCategories.length > 0) {
+        setSelectedCategoryIds(result.identifiedCategories.map((category) => category.id));
+      }
+    } catch (error) {
+      setAnalysisError(error instanceof Error ? error.message : 'AI analysis is unavailable. You can use manual selection.');
+    } finally {
+      setAnalyzing(false);
     }
   };
 
@@ -98,6 +122,35 @@ export function TriagePage({
           </div>
         </section>
 
+        <section className="rounded-lg border border-forest-green/25 bg-white p-5 md:p-6" aria-labelledby="ai-analysis-heading">
+          <div className="flex items-start gap-3">
+            <Sparkles className="mt-1 h-5 w-5 shrink-0 text-forest-green" aria-hidden="true" />
+            <div className="min-w-0 flex-1">
+              <h2 id="ai-analysis-heading" className="font-title text-xl font-semibold text-charcoal">Tell us what&apos;s been happening.</h2>
+              <p className="mt-1 max-w-2xl font-body text-sm leading-[22px] text-light-on-surface-muted">You don&apos;t need to know which department to contact. Just tell us what&apos;s going on, in your own words.</p>
+              <textarea
+                value={message}
+                onChange={(event) => setMessage(event.target.value)}
+                rows={5}
+                maxLength={4000}
+                placeholder="Describe what you're experiencing. You can mention more than one concern..."
+                className="mt-4 w-full resize-y rounded border border-outline bg-light-surface-container-low px-4 py-3 font-body text-base leading-[26px] text-charcoal placeholder:text-light-on-surface-muted/70 focus:border-forest-green focus:outline-none focus:ring-2 focus:ring-forest-green/20"
+              />
+              {analysis?.requiresFollowUp && analysis.followUpQuestion && followUpRounds <= 2 && (
+                <p className="mt-3 rounded bg-sage-tint px-4 py-3 font-body text-sm leading-[22px] text-charcoal" role="status">{analysis.followUpQuestion}</p>
+              )}
+              {analysis?.urgentGuidance && (
+                <p className="mt-3 rounded border border-soft-peach bg-peach-tint px-4 py-3 font-body text-sm leading-[22px] text-charcoal" role="alert">{analysis.urgentGuidance}</p>
+              )}
+              {analysisError && <p className="mt-3 rounded border border-soft-peach bg-peach-tint px-4 py-3 font-body text-sm text-charcoal" role="status">{analysisError}</p>}
+              <button type="button" disabled={!message.trim() || analyzing || (followUpRounds >= 2 && Boolean(analysis?.requiresFollowUp))} onClick={handleAnalyze} className="mt-4 inline-flex items-center justify-center gap-2 rounded bg-forest-green px-5 py-3 font-label text-sm font-semibold text-white hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-green disabled:cursor-not-allowed disabled:bg-outline disabled:text-light-on-surface-muted">
+                {analyzing ? 'Understanding what support might help…' : analysis ? 'Analyze again' : 'Analyze my message'}
+              </button>
+              {analysis && !analysis.urgentGuidance && <p className="mt-3 font-body text-xs leading-5 text-light-on-surface-muted">These are suggestions only. You remain in control and can edit the support areas below.</p>}
+            </div>
+          </div>
+        </section>
+
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-8">
           <section aria-labelledby="category-heading" className="flex flex-col gap-5">
             <div className="flex flex-col gap-1">
@@ -108,7 +161,7 @@ export function TriagePage({
                 What would you like help with?
               </h2>
               <p className="font-body text-sm leading-[22px] text-light-on-surface-muted">
-                Choose every area that feels relevant right now.
+                Choose every area that feels relevant right now. You can edit any suggestions from the analysis above.
               </p>
             </div>
 

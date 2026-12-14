@@ -10,12 +10,10 @@ import {
   Users,
   Wallet,
 } from 'lucide-react';
-import {
-  HERO_IMAGE_URL,
-  STORY_IMAGE_URL,
-} from '../data/supportData';
 import type { CampusCatalog } from '../utils/catalog';
 import { ResilientImage } from './ResilientImage';
+import heroImage from '../../pictures/img1.png';
+import storyImage from '../../pictures/img2.png';
 
 interface LandingPageProps {
   catalog: CampusCatalog | null;
@@ -97,8 +95,8 @@ export function LandingPage({ catalog, onStartSupport }: LandingPageProps) {
 
           <div className="lg:col-span-5">
             <ResilientImage
-              src={HERO_IMAGE_URL}
-              alt="A university student sitting thoughtfully at a sunlit wooden library table with a notebook and ceramic mug"
+              src={heroImage}
+              alt="A university student walking across a sunny campus with a laptop and backpack"
               variant="hero"
             />
           </div>
@@ -114,8 +112,8 @@ export function LandingPage({ catalog, onStartSupport }: LandingPageProps) {
         <div className="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-5 order-2 lg:order-1">
             <ResilientImage
-              src={STORY_IMAGE_URL}
-              alt="Two people having a calm, supportive conversation in a sunlit university common room"
+              src={storyImage}
+              alt="Two university students having a supportive conversation in a bright campus space"
               variant="story"
             />
           </div>
